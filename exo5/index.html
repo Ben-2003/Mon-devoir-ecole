@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Controle de l'age</title>
+</head>
+<body>
+    <script>
+        let age;
+
+        do {
+            age = parseInt(prompt("Entre votre age : "));
+
+        }while (isNaN(age) || age < 1 || age >120);
+
+        alert ("Age valide : " + age);
+    </script>
+
+    <script>
+
+        //Function pour tester si un nombre est premier 
+        function estPremier(n) {
+            if (n < 2) return false;
+            for (let i = 2; i <= Math.sqrt(n); i++) {
+                if (n % i === 0) return false;
+            }
+            return true;
+        }
+
+        let premiers = [];
+        let somme = 0;
+
+
+        //Parcours de 0 à 100
+        for (let i = 0; i <= 100; i++) {
+            if (estPremier(i)){
+                premiers.push(i);
+                somme += i;
+            }
+        } 
+
+        //Affichage des nombres premiers séparés par des virgules 
+        document.write("Nombres premiers : " + premiers.join(", ") + "<br>");
+
+        //Calcul de la moyenne 
+        let moyenne = somme / premiers.length;
+
+        //Affichage de la somme et de moyenne
+        document.write("Somme : " + somme + "<br>");
+        document.write("Moyenne : " + moyenne.toFixed(2));
+    </script>
+</body>
+</html>
